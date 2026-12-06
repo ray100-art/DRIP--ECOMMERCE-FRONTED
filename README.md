@@ -1,53 +1,67 @@
-# DRIP Store — E-commerce Storefront
+# DRIP Store — Storefront
 
-The customer-facing storefront for **DRIP**, an online fashion store. Shoppers can browse
-and search the catalogue, keep a wishlist, manage a cart, and check out with **M-Pesa**. An
-admin page handles the catalogue and orders. It is built with plain HTML, CSS and
-JavaScript on top of the [DRIP REST API](https://github.com/ray100-art/DRIP---ECOMMERCE-BACKEND).
+The customer-facing website for **DRIP**, an online store in Kenya. Shoppers browse and
+search the catalogue, keep a wishlist and a bag, and check out with **M-Pesa** or cash on
+delivery. Guests can check out without an account and follow their order from a tracking
+link. An admin page manages products, photos and orders.
+
+It is plain HTML, CSS and JavaScript (no build step) on top of the
+[DRIP REST API](https://github.com/ray100-art/DRIP---ECOMMERCE-BACKEND).
 
 ## Pages
 
 | Page | What it does |
 |---|---|
-| `index.html` | Landing page |
-| `Shop.html`, `Products.html` | Browse the catalogue by category and brand |
-| `Product.html` | Product detail with price, sale price, rating and stock |
-| `Search.html` | Search across products |
-| `Wishlist.html` | Saved items |
-| `Checkout.html` | Cart, shipping, totals and M-Pesa STK Push payment |
-| `Orders.html` | A customer's order history |
-| `Profile.html` | Account details |
-| `admin.html` | Manage products and order status |
+| `index.html` | Home: featured categories and products |
+| `shop.html` | Catalogue with category filter, search and sorting |
+| `product.html` | Product detail, sizes/stock, add to bag or wishlist |
+| `cart.html` | The bag |
+| `checkout.html` | Delivery details, delivery fee, M-Pesa or cash on delivery |
+| `order.html` | Order tracking and M-Pesa payment status (`?t=<tracking token>`) |
+| `wishlist.html` | Saved items |
+| `account.html` | Sign in, register, forgot/reset password and order history |
+| `admin.html` | Dashboard, products, photo uploads, orders and customers (admins only) |
+| `about.html`, `contact.html`, `delivery.html`, `privacy.html`, `terms.html` | Store information |
+| `404.html` | Not-found page |
 
 ## How it works
 
-- **API client.** Pages call the backend at `http://localhost:8080/api` for products,
-  authentication and orders.
-- **Authentication.** The JWT returned at login is kept in `sessionStorage`. `auth.js`
-  reads it to update the navbar, and checkout and order pages send it as a Bearer token.
-
-- **Cart.** Kept in `localStorage` (`drip-cart`), so it survives page reloads.
-- **Payments.** Checkout sends the customer's phone number and the amount to the backend,
-  which triggers an M-Pesa STK Push prompt on the phone.
-
-## Tech stack
-
-HTML5, CSS3, vanilla JavaScript (ES6+), browser `localStorage`, and the Fetch API. Two
-small Python scripts, `download_images.py` and `download-images.py`, fetch the product
-imagery into `images/`.
+- **Settings.** `assets/js/config.js` holds the API address. On `localhost` the site calls
+  `LOCAL_API_URL` (`http://localhost:8080`); anywhere else it calls `API_URL`.
+- **Store details.** Delivery fees, payment methods and contact details come from the API
+  (`/api/store/config`), so they are changed on the server, not here.
+- **Sign-in.** The token from `/api/auth/login` is kept in `localStorage` and sent as a
+  Bearer token.
+- **Bag and wishlist** live in `localStorage`, so they survive reloads.
+- **Search engines.** Every page sets a canonical address; product pages add schema.org
+  `Product` and breadcrumb data (price, currency, stock) and the home page adds the store's
+  details, so Google can show rich results. `/sitemap.xml` is proxied to the API, which
+  builds it from the live catalogue.
+- **Payments.** Checkout creates the order, then asks the API to send an M-Pesa prompt to
+  the customer's phone. The order page polls the payment status until it is paid.
 
 ## Running locally
 
-1. Start the [backend](https://github.com/ray100-art/DRIP---ECOMMERCE-BACKEND) on port 8080.
-2. Serve this folder with any static server, for example:
+1. Start the [backend](https://github.com/ray100-art/DRIP---ECOMMERCE-BACKEND) on port 8080
+   (`mvnw spring-boot:run -Dspring-boot.run.profiles=local` needs no database).
+2. Serve this folder from its root, for example:
    ```bash
    python -m http.server 5500
    ```
-   or VS Code's Live Server.
 3. Open http://localhost:5500.
 
-`test.http` contains ready-made API requests (register, login, and so on) for the VS Code
-REST Client extension.
+## Deploying (Netlify)
+
+1. Set `API_URL` in `assets/js/config.js` to the deployed API, e.g.
+   `https://dripkenya-api.onrender.com`, and push.
+2. On Netlify: **Add new site → Import from Git**, pick this repo. No build command; the
+   publish directory is the repo root (`netlify.toml` sets this and the security headers).
+3. Add the Netlify address to the API's `ALLOWED_ORIGINS` and `STORE_URL` settings.
+4. If the API isn't at `dripkenya-api.onrender.com`, change the sitemap address in `netlify.toml`.
+5. Add `Sitemap: https://<your-site>/sitemap.xml` to `robots.txt`, and submit the sitemap in
+   [Google Search Console](https://search.google.com/search-console).
+
+Product photo credits are in [`images/products/CREDITS.md`](images/products/CREDITS.md).
 
 ## License
 

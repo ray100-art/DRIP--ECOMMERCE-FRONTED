@@ -1,0 +1,29 @@
+# Netlify: publish this folder as-is (no build step).
+# If the API lives somewhere other than dripkenya-api.onrender.com, change the sitemap address below too.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# The sitemap is built by the API from the live catalogue; serve it from the shop's own address.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "https://dripkenya-api.onrender.com/sitemap.xml"
+  status = 200
+  force = true

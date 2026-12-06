@@ -1,0 +1,42 @@
+/* Admin dashboard */
+body.admin { background: #f6f5f3; }
+.admin-bar { background: var(--black); color: #fff; }
+.admin-bar .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+.admin-bar .logo { color: #fff; font-size: 26px; }
+.admin-bar .tag { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.admin-bar .right { margin-left: auto; display: flex; gap: 14px; align-items: center; font-size: 14px; }
+.admin-bar a, .admin-bar button { color: #fff; background: none; border: 0; cursor: pointer; text-decoration: none; font-weight: 600; }
+.admin-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 22px 0; overflow-x: auto; }
+.admin-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 16px; font-weight: 700; cursor: pointer; color: var(--muted); white-space: nowrap; }
+.admin-tabs button.active { color: var(--ink); border-color: var(--red); }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.stat span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+.stat strong { font-size: 26px; display: block; margin-top: 6px; }
+.stat.alert strong { color: var(--red); }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 20px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.panel-head h2 { font-size: 18px; margin: 0; }
+.panel-head input, .panel-head select { padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.data td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+table.data tr.clickable { cursor: pointer; }
+table.data tr.clickable:hover td { background: var(--cream); }
+table.data img { width: 44px; height: 54px; object-fit: cover; border-radius: 4px; background: var(--sand); }
+.pill-off { color: var(--muted); }
+dialog.modal { border: 0; border-radius: 12px; padding: 0; width: min(720px, calc(100% - 24px)); max-height: calc(100vh - 40px); box-shadow: var(--shadow); }
+dialog.modal::backdrop { background: rgba(0, 0, 0, .5); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 1; }
+.modal-head h2 { margin: 0; font-size: 18px; }
+.modal-body { padding: 20px 22px; }
+.modal-foot { display: flex; gap: 10px; justify-content: flex-end; padding: 14px 22px; border-top: 1px solid var(--border); position: sticky; bottom: 0; background: #fff; }
+.photo-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.photo-tile { position: relative; width: 90px; height: 110px; border-radius: 6px; overflow: hidden; background: var(--sand); }
+.photo-tile img { width: 100%; height: 100%; object-fit: cover; }
+.photo-tile button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .7); color: #fff; cursor: pointer; font-size: 12px; }
+.photo-tile .main-tag { position: absolute; left: 4px; bottom: 4px; background: var(--black); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 3px; }
+.upload-tile { width: 90px; height: 110px; border: 2px dashed #ccc; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); cursor: pointer; text-align: center; gap: 4px; }
+.upload-tile:hover { border-color: var(--ink); color: var(--ink); }
+.switch-row { display: flex; gap: 22px; flex-wrap: wrap; margin: 6px 0 14px; }

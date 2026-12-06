@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /checkout.html
+Disallow: /order.html
+Disallow: /account.html
+Disallow: /cart.html
+Disallow: /wishlist.html
+
+Sitemap: https://dripkenya.netlify.app/sitemap.xml
