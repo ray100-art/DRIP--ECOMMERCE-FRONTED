@@ -6,7 +6,7 @@ delivery. Guests can check out without an account and follow their order from a 
 link. An admin page manages products, photos and orders.
 
 It is plain HTML, CSS and JavaScript (no build step) on top of the
-[DRIP REST API](https://github.com/briandungu/DRIP---ECOMMERCE-BACKEND).
+[DRIP REST API](https://github.com/briandungu/drip-store-backend).
 
 ## Pages
 
@@ -42,7 +42,7 @@ It is plain HTML, CSS and JavaScript (no build step) on top of the
 
 ## Running locally
 
-1. Start the [backend](https://github.com/briandungu/DRIP---ECOMMERCE-BACKEND) on port 8080
+1. Start the [backend](https://github.com/briandungu/drip-store-backend) on port 8080
    (`mvnw spring-boot:run -Dspring-boot.run.profiles=local` needs no database).
 2. Serve this folder from its root, for example:
    ```bash
